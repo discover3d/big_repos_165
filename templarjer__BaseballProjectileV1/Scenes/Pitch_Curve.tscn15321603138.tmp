@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://cnakjhta5bt5h"]
+
+[ext_resource type="Script" uid="uid://nx38xqkr481e" path="res://Scenes/pitch_curve.gd" id="1_h4vyb"]
+[ext_resource type="Texture2D" uid="uid://h2yxvess6s77" path="res://Player/ball_p_2.png" id="2_jo4vv"]
+
+[sub_resource type="Curve" id="Curve_h4vyb"]
+_limits = [0.0, 4.0, 0.0, 330.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(330, 0.665062), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y28a4"]
+radius = 219.057
+
+[node name="Pitch4Seam" type="CharacterBody2D"]
+scale = Vector2(0.04, 0.04)
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("1_h4vyb")
+curve = 0.001
+Chart = SubResource("Curve_h4vyb")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0, 1, 1)
+position = Vector2(1, 2)
+texture = ExtResource("2_jo4vv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_y28a4")

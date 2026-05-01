@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://c6m1yu2fypmum"]
+
+[ext_resource type="Script" uid="uid://cbikg6h50al5j" path="res://scene_1.gd" id="1_lp150"]
+[ext_resource type="Texture2D" uid="uid://c6nbrge7utd2s" path="res://Player/characterBlue (3).png" id="1_nhhbq"]
+[ext_resource type="Texture2D" uid="uid://bt7buvlvwctu4" path="res://Player/baseballbat_01.png" id="2_kyd0i"]
+[ext_resource type="PackedScene" uid="uid://1i0tkucpjund" path="res://Scenes/Pitch_4Seam.tscn" id="4_lp150"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lp150"]
+size = Vector2(134, 56)
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_lp150")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="CharacterBlue(3)" type="Sprite2D" parent="."]
+position = Vector2(422, 703)
+rotation = -1.5708
+scale = Vector2(3, 3)
+texture = ExtResource("1_nhhbq")
+
+[node name="Baseballbat01" type="Sprite2D" parent="CharacterBlue(3)"]
+position = Vector2(0.666656, 55)
+rotation = -3.14159
+scale = Vector2(0.0833333, 0.0833333)
+texture = ExtResource("2_kyd0i")
+
+[node name="Pitch4Seam" parent="." instance=ExtResource("4_lp150")]
+position = Vector2(568, 28)
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(513, 702)
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(57, -2)
+shape = SubResource("RectangleShape2D_lp150")
+debug_color = Color(0, 0.6, 0.701961, 0.168627)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

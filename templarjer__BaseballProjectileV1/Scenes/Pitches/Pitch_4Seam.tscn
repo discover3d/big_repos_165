@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3 uid="uid://1i0tkucpjund"]
+
+[ext_resource type="Texture2D" uid="uid://h2yxvess6s77" path="res://Graphics/Player/ball_p_2.png" id="1_ppglb"]
+[ext_resource type="Script" uid="uid://d0mi7i2mduk13" path="res://Scenes/Pitches/pitch_4_seam.gd" id="1_y28a4"]
+[ext_resource type="Texture2D" uid="uid://bcwjqri7a8r4p" path="res://Graphics/Effects/brushes/brush045.png" id="3_x328l"]
+[ext_resource type="Texture2D" uid="uid://cbrcs5hoqxjay" path="res://Graphics/Effects/brushes/brush056.png" id="4_n78oi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y28a4"]
+radius = 219.057
+
+[sub_resource type="Gradient" id="Gradient_cg3pt"]
+colors = PackedColorArray(0, 0, 0.898039, 0.392157, 1, 1, 0.47451, 0.392157)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_u7ssn"]
+gradient = SubResource("Gradient_cg3pt")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cw5jw"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(0.1, 0.1, 0.1)
+emission_shape = 1
+emission_sphere_radius = 17.65
+direction = Vector3(1, -100, 0)
+spread = 128.187
+gravity = Vector3(0, -1000, 0)
+scale_min = 0.1
+scale_max = 0.1
+color = Color(1, 1, 1, 0.262745)
+color_ramp = SubResource("GradientTexture1D_u7ssn")
+
+[node name="Pitch4Seam" type="CharacterBody2D"]
+rotation = 3.55174
+scale = Vector2(0.025, 0.025)
+collision_layer = 7
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_y28a4")
+speed = 100
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, 2)
+texture = ExtResource("1_ppglb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_y28a4")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0, 0, 1, 1)
+energy = 6.0
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.52549)
+texture = ExtResource("3_x328l")
+height = 595.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+scale = Vector2(0.5, 0.5)
+amount = 1000
+texture = ExtResource("4_n78oi")
+lifetime = 15.0
+explosiveness = 0.45
+randomness = 0.25
+fixed_fps = 120
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_cw5jw")
